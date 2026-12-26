@@ -5,25 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PC Studio — Конфигуратор сборки ПК</title>
 <style>
-.footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:13px}
-.footer a{color:#38bdf8;text-decoration:none;font-weight:600;transition:color .2s}
-.footer a:hover{color:#7dd3fc;text-decoration:underline}
-:root{--bg:#090d16;--surface:rgba(20,28,46,.82);--card:#111827;--card-hover:#162033;--border:rgba(148,163,184,.14);--border-glow:rgba(99,102,241,.45);--text:#f1f5f9;--muted:#94a3b8;--accent:#6366f1;--accent2:#06b6d4;--ok:#10b981;--err:#ef4444}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{background:radial-gradient(circle at 15% 0%,rgba(99,102,241,.16),transparent 40%),radial-gradient(circle at 85% 10%,rgba(6,182,212,.12),transparent 38%),var(--bg);color:var(--text);min-height:100vh;padding:28px 16px 60px;line-height:1.5}
-.container{max-width:1060px;margin:0 auto}
+:root{--bg:#090d16;--surface:rgba(20,28,46,.85);--card:#111827;--card-hover:#162033;--border:rgba(148,163,184,.14);--border-glow:rgba(99,102,241,.45);--text:#f1f5f9;--muted:#94a3b8;--accent:#6366f1;--accent2:#06b6d4;--ok:#10b981;--err:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:radial-gradient(circle at 15% 0%,rgba(99,102,241,.16),transparent 40%),radial-gradient(circle at 85% 10%,rgba(6,182,212,.12),transparent 38%),var(--bg);color:var(--text);min-height:100vh;padding:26px 16px 60px;line-height:1.5}
+.container{max-width:1080px;margin:0 auto}
 .hero{text-align:center;margin-bottom:22px}
 .badge{display:inline-block;padding:5px 12px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(99,102,241,.15);color:#a5b4fc;border:1px solid rgba(99,102,241,.3);margin-bottom:10px}
-h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em;background:linear-gradient(135deg,#fff 30%,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
-.subtitle{color:var(--muted);font-size:15px;max-width:600px;margin:0 auto}
-.presets-bar{margin-bottom:20px}
-.presets-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px;text-align:center}
-.presets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.preset-btn{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;transition:all .2s;color:var(--text)}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800;background:linear-gradient(135deg,#fff 30%,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.subtitle{color:var(--muted);font-size:15px;max-width:620px;margin:0 auto}
+.tools-panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin-bottom:18px;display:grid;gap:14px}
+.presets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.preset-btn{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:11px;padding:10px 13px;text-align:left;cursor:pointer;transition:all .2s;color:var(--text)}
 .preset-btn:hover{border-color:var(--border-glow);background:var(--card-hover);transform:translateY(-2px)}
-.preset-name{font-size:14px;font-weight:700;display:block;color:#fff;margin-bottom:2px}
-.preset-desc{font-size:12px;color:var(--muted);display:block}
-.sticky-bar{position:sticky;top:14px;z-index:20;background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px;padding:16px 22px;margin-bottom:22px;box-shadow:0 18px 40px -15px rgba(0,0,0,.65);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.preset-name{font-size:13px;font-weight:700;display:block;color:#fff}
+.preset-desc{font-size:11px;color:var(--muted);display:block}
+.controls-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border)}
+.budget-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.budget-input{width:175px;padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:#0b1120;color:#fff;font-size:14px}
+.toggles-box{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.chk-label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:#cbd5e1;cursor:pointer;user-select:none}
+.chk-label input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.sticky-bar{position:sticky;top:12px;z-index:20;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px;padding:15px 20px;margin-bottom:20px;box-shadow:0 18px 40px -15px rgba(0,0,0,.65);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
 .status-wrap{display:flex;flex-direction:column;gap:4px;flex:1;min-width:240px}
 .compat-ok{color:var(--ok);font-size:14px;font-weight:600}
 .compat-err{color:var(--err);font-size:14px;font-weight:600}
@@ -31,33 +33,34 @@ h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em;backgrou
 .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s ease}
 .price-box{text-align:right}
 .price-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block}
-.total-price{font-size:26px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.total-price{font-size:26px;font-weight:800;color:#fff}
 .grid{display:grid;gap:12px}
-.item-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;transition:border-color .2s,background .2s}
+.item-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px 18px;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;transition:border-color .2s,background .2s}
 .item-card:hover{background:var(--card-hover);border-color:var(--border-glow)}
 .item-card.selected{border-color:rgba(99,102,241,.4);background:linear-gradient(145deg,rgba(99,102,241,.07),rgba(17,24,39,.95))}
-@media(max-width:840px){.item-card{grid-template-columns:40px 1fr}.links{grid-column:1/-1;padding-top:4px}}
+@media(max-width:860px){.item-card{grid-template-columns:40px 1fr}.links{grid-column:1/-1;padding-top:4px}}
 .icon-box{width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px}
 .item-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px;display:block}
-select,input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#0b1120;color:var(--text);font-size:14px;font-weight:500;outline:none;transition:border-color .2s,box-shadow .2s}
-select{cursor:pointer}
-select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.2)}
+select,input[type="text"],input[type="number"]{width:100%;padding:10px 13px;border-radius:10px;border:1px solid var(--border);background:#0b1120;color:var(--text);font-size:14px;outline:none}
+select:focus,input:focus{border-color:var(--accent)}
 .custom-fields{display:grid;grid-template-columns:1fr 135px;gap:8px;margin-top:8px}
 @media(max-width:520px){.custom-fields{grid-template-columns:1fr}}
 .links{display:flex;flex-wrap:wrap;gap:6px}
-.mp-btn{text-decoration:none;font-size:12px;font-weight:600;padding:8px 11px;border-radius:8px;color:#fff;transition:transform .15s,filter .15s,opacity .2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.mp-btn{text-decoration:none;font-size:12px;font-weight:600;padding:8px 10px;border-radius:8px;color:#fff;transition:transform .15s,filter .15s,opacity .2s}
 .mp-btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
-.ozon{background:linear-gradient(135deg,#005bff,#0043bd)}
-.wb{background:linear-gradient(135deg,#cb11ab,#97097f)}
-.ym{background:linear-gradient(135deg,#fc3f1d,#d42b0d)}
-.dns{background:linear-gradient(135deg,#fc8507,#d96b00)}
-.avito{background:linear-gradient(135deg,#00aaff,#0082c8)}
-.disabled{pointer-events:none;opacity:.22;box-shadow:none}
-.actions{margin-top:26px;display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
-.act-btn{background:linear-gradient(135deg,var(--accent),#4f46e5);color:#fff;border:none;padding:13px 22px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px -6px rgba(99,102,241,.55);transition:transform .15s,filter .15s}
-.act-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.act-btn.secondary{background:rgba(255,255,255,.06);border:1px solid var(--border);box-shadow:none;color:#cbd5e1}
-.act-btn.secondary:hover{background:rgba(255,255,255,.1)}
+.ozon{background:#005bff}.wb{background:#cb11ab}.ym{background:#fc3f1d}.dns{background:#fc8507}.avito{background:#00aaff}
+.avito-focus{box-shadow:0 0 0 2px #fff,0 0 14px rgba(0,170,255,.85);transform:scale(1.04)}
+.dimmed{opacity:.45}.disabled{pointer-events:none;opacity:.22}
+.periph-toggle{margin:20px 0 12px;width:100%;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px dashed var(--border);color:#cbd5e1;font-size:14px;font-weight:600;cursor:pointer}
+.periph-toggle:hover{background:rgba(255,255,255,.08);color:#fff}
+.hidden{display:none}
+.actions{margin-top:24px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.act-btn{background:linear-gradient(135deg,var(--accent),#4f46e5);color:#fff;border:none;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
+.act-btn:hover{filter:brightness(1.08)}
+.act-btn.cyan{background:linear-gradient(135deg,#0891b2,#0e7490)}
+.act-btn.secondary{background:rgba(255,255,255,.06);border:1px solid var(--border);color:#cbd5e1}
+.footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:13px}
+.footer a{color:#38bdf8;text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
@@ -65,39 +68,57 @@ select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99
 <div class="hero">
 <span class="badge">PC Configurator Pro</span>
 <h1>Конфигуратор сборки ПК</h1>
-<p class="subtitle">Выберите готовый пресет, соберите из каталога или впишите свои комплектующие</p>
+<p class="subtitle">Подбор под бюджет, умная совместимость, периферия и сохранение сборки в ссылке</p>
 </div>
-<div class="presets-bar">
-<div class="presets-title">⚡ Готовые пресеты сборок в один клик</div>
+<div class="tools-panel">
 <div class="presets-grid">
 <button class="preset-btn" onclick="applyPreset('budget')"><span class="preset-name">🟢 Народный Full HD</span><span class="preset-desc">Ryzen 5 5600 + RX 6600 (~58 000 ₽)</span></button>
 <button class="preset-btn" onclick="applyPreset('mid')"><span class="preset-name">🔵 Оптимальный 2K</span><span class="preset-desc">Ryzen 5 7500F + RTX 4070 SUPER (~132 000 ₽)</span></button>
 <button class="preset-btn" onclick="applyPreset('high')"><span class="preset-name">🟣 Игровой Pro 2K/4K</span><span class="preset-desc">Ryzen 7 7800X3D + RTX 5070 Ti (~202 000 ₽)</span></button>
 <button class="preset-btn" onclick="applyPreset('ultra')"><span class="preset-name">🟠 Ультимативный 4K</span><span class="preset-desc">Ryzen 7 9800X3D + RTX 5080 (~275 000 ₽)</span></button>
 </div>
+<div class="controls-row">
+<div class="budget-box">
+<input type="number" id="budgetInput" class="budget-input" placeholder="Ваш бюджет в ₽">
+<button class="act-btn" onclick="buildForBudget()">Подобрать под бюджет</button>
+</div>
+<div class="toggles-box">
+<label class="chk-label"><input type="checkbox" id="filterCompat" checked onchange="render()"> Скрывать несовместимое</label>
+<label class="chk-label"><input type="checkbox" id="usedMode" onchange="render()"> Режим Б/У (акцент на Авито)</label>
+</div>
+</div>
 </div>
 <div class="sticky-bar">
 <div class="status-wrap">
-<div id="compatStatus" class="compat-ok">✓ Выберите комплектующие или готовый пресет</div>
+<div id="compatStatus" class="compat-ok">✓ Выберите комплектующие или укажите бюджет</div>
 <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 </div>
 <div class="price-box">
-<span class="price-label" id="countLabel">Выбрано 0 из 8</span>
+<span class="price-label" id="countLabel">Выбрано 0 из 8 (основных)</span>
 <div class="total-price">~<span id="totalPrice">0</span> ₽</div>
 </div>
 </div>
-<div class="grid" id="builderGrid"></div>
+<div class="grid" id="coreGrid"></div>
+<button class="periph-toggle" id="periphBtn" onclick="togglePeriph()">🎧 Добавить периферию (монитор, клавиатура, мышь, наушники) ▾</button>
+<div class="grid hidden" id="periphGrid"></div>
 <div class="actions">
-<button class="act-btn secondary" onclick="resetBuild()">Сбросить сборку</button>
-<button class="act-btn" onclick="copyBuild()">Скопировать сборку со ссылками</button>
+<button class="act-btn secondary" onclick="resetBuild()">Сбросить</button>
+<button class="act-btn secondary" onclick="downloadTxt()">Скачать .TXT</button>
+<button class="act-btn cyan" onclick="shareBuild()">🔗 Поделиться ссылкой</button>
+<button class="act-btn" onclick="copyBuild()">Скопировать список</button>
 </div>
+<footer class="footer" id="footerBox"></footer>
 </div>
-<footer class="footer">
-Сделано с ❤️ для удобной сборки ПК • Автор: <a href="https://t.me" target="_blank" rel="noopener">@paralichez</a>
-</footer>
 <script>
-const catalog=new Array(
-{id:"cpu",icon:"🧠",title:"Процессор (CPU)",items:new Array(
+const fBox=document.getElementById("footerBox");
+fBox.textContent="Сделано с ❤️ для удобной сборки ПК • Автор: ";
+const tgA=document.createElement("a");
+tgA.href=Array.of("https://","t.me/","paralichez").join("");
+tgA.target="_blank";tgA.rel="noopener";tgA.textContent="@paralichez";
+fBox.appendChild(tgA);
+
+const catalog=Array.of(
+{id:"cpu",icon:"🧠",title:"Процессор (CPU)",group:"core",items:Array.of(
 {name:"AMD Ryzen 5 3600",price:7500,socket:"AM4",ram:"DDR4",tdp:65},
 {name:"AMD Ryzen 5 5500",price:8500,socket:"AM4",ram:"DDR4",tdp:65},
 {name:"AMD Ryzen 5 5600",price:11500,socket:"AM4",ram:"DDR4",tdp:65},
@@ -113,7 +134,7 @@ const catalog=new Array(
 {name:"Intel Core i5-14600KF",price:27500,socket:"LGA1700",ram:"DDR5",tdp:181},
 {name:"Intel Core i7-14700KF",price:39500,socket:"LGA1700",ram:"DDR5",tdp:253}
 )},
-{id:"mb",icon:"🔌",title:"Материнская плата",items:new Array(
+{id:"mb",icon:"🔌",title:"Материнская плата",group:"core",items:Array.of(
 {name:"ASRock B450M-HDV R4.0",price:6500,socket:"AM4",ram:"DDR4"},
 {name:"MSI B550M PRO-VDH WIFI",price:11000,socket:"AM4",ram:"DDR4"},
 {name:"ASUS TUF GAMING B550-PLUS",price:14500,socket:"AM4",ram:"DDR4"},
@@ -127,7 +148,7 @@ const catalog=new Array(
 {name:"ASUS PRIME B760M-A WIFI DDR5",price:14800,socket:"LGA1700",ram:"DDR5"},
 {name:"MSI MAG B760 TOMAHAWK WIFI",price:19500,socket:"LGA1700",ram:"DDR5"}
 )},
-{id:"gpu",icon:"🎮",title:"Видеокарта (GPU)",items:new Array(
+{id:"gpu",icon:"🎮",title:"Видеокарта (GPU)",group:"core",items:Array.of(
 {name:"AMD Radeon RX 6600 8GB",price:23500,watt:132},
 {name:"NVIDIA GeForce RTX 3060 12GB",price:29500,watt:170},
 {name:"AMD Radeon RX 7600 8GB",price:29000,watt:165},
@@ -141,7 +162,7 @@ const catalog=new Array(
 {name:"NVIDIA GeForce RTX 5070 Ti 16GB",price:95000,watt:300},
 {name:"NVIDIA GeForce RTX 5080 16GB",price:135000,watt:360}
 )},
-{id:"ram",icon:"⚡",title:"Оперативная память (RAM)",items:new Array(
+{id:"ram",icon:"⚡",title:"Оперативная память (RAM)",group:"core",items:Array.of(
 {name:"ADATA XPG Gammix D35 16GB (2x8) DDR4 3200MHz",price:4200,ram:"DDR4"},
 {name:"Kingston FURY Beast Black 16GB (2x8) DDR4 3200MHz",price:4600,ram:"DDR4"},
 {name:"ADATA XPG Gammix D35 32GB (2x16) DDR4 3200MHz",price:7200,ram:"DDR4"},
@@ -152,7 +173,7 @@ const catalog=new Array(
 {name:"G.Skill Trident Z5 Neo RGB 32GB (2x16) DDR5 6000MHz",price:15500,ram:"DDR5"},
 {name:"Kingston FURY Beast Black 64GB (2x32) DDR5 6000MHz",price:24500,ram:"DDR5"}
 )},
-{id:"ssd",icon:"💾",title:"Накопитель SSD M.2 NVMe",items:new Array(
+{id:"ssd",icon:"💾",title:"Накопитель SSD M.2 NVMe",group:"core",items:Array.of(
 {name:"ADATA Legend 710 512GB M.2 NVMe",price:3900},
 {name:"Kingston NV2 1TB M.2 NVMe",price:6500},
 {name:"Kingston NV3 1TB M.2 NVMe",price:7200},
@@ -163,7 +184,7 @@ const catalog=new Array(
 {name:"Kingston KC3000 2TB M.2 NVMe",price:16500},
 {name:"Samsung 990 PRO 2TB M.2 NVMe",price:21500}
 )},
-{id:"psu",icon:"🔋",title:"Блок питания (PSU)",items:new Array(
+{id:"psu",icon:"🔋",title:"Блок питания (PSU)",group:"core",items:Array.of(
 {name:"DeepCool PF550 550W 80+",price:4300,power:550},
 {name:"MONTECH BETA 650 650W 80+ Bronze",price:5400,power:650},
 {name:"DeepCool PK650D 650W 80+ Bronze",price:6200,power:650},
@@ -174,7 +195,7 @@ const catalog=new Array(
 {name:"DeepCool PN850M 850W ATX 3.1 80+ Gold",price:12200,power:850},
 {name:"MSI MPG A1000G PCIE5 1000W 80+ Gold",price:17500,power:1000}
 )},
-{id:"cooler",icon:"❄️",title:"Охлаждение процессора",items:new Array(
+{id:"cooler",icon:"❄️",title:"Охлаждение процессора",group:"core",items:Array.of(
 {name:"ID-COOLING SE-903-XT",price:1500},
 {name:"ID-COOLING SE-224-XTS",price:2300},
 {name:"DeepCool AG400",price:2500},
@@ -185,7 +206,7 @@ const catalog=new Array(
 {name:"Arctic Liquid Freezer III 240 (СЖО 240мм)",price:10500},
 {name:"Arctic Liquid Freezer III 360 (СЖО 360мм)",price:12500}
 )},
-{id:"case",icon:"🖥️",title:"Корпус",items:new Array(
+{id:"case",icon:"🖥️",title:"Корпус",group:"core",items:Array.of(
 {name:"Zalman T6",price:3200},
 {name:"ARDOR GAMING Rare Minicase MS3",price:3800},
 {name:"ARDOR GAMING Rare M6",price:4800},
@@ -195,6 +216,34 @@ const catalog=new Array(
 {name:"Cougar Duoface Pro RGB",price:8200},
 {name:"Lian Li Lancool 216",price:11200},
 {name:"NZXT H6 Flow",price:13500}
+)},
+{id:"mon",icon:"📺",title:"Монитор",group:"periph",items:Array.of(
+{name:"Redmi G24 23.8 180Hz IPS",price:10500},
+{name:"AOC 24G4X 23.8 180Hz IPS",price:14500},
+{name:"MSI G274QPF E2 27 2K 180Hz IPS",price:24500},
+{name:"ASUS ROG Strix XG27ACS 27 2K 180Hz",price:31000},
+{name:"MSI MAG 271QPX QD-OLED 27 2K 240Hz",price:69000}
+)},
+{id:"kbd",icon:"⌨️",title:"Клавиатура",group:"periph",items:Array.of(
+{name:"Redragon Fizz K617 RGB",price:2900},
+{name:"ARDOR GAMING Patron",price:4500},
+{name:"AJAZZ AK820 Pro",price:5800},
+{name:"Dark Project KD87A Gateron Cap Teal",price:7900},
+{name:"Logitech G Pro X TKL",price:14500}
+)},
+{id:"mouse",icon:"🖱️",title:"Мышь",group:"periph",items:Array.of(
+{name:"Logitech G102 Lightsync",price:2400},
+{name:"ARDOR GAMING Fury",price:2800},
+{name:"VXE R1 Pro Max",price:4200},
+{name:"Lamzu Atlantis OG V2 4K",price:8500},
+{name:"Logitech G Pro X Superlight 2",price:13900}
+)},
+{id:"head",icon:"🎧",title:"Наушники",group:"periph",items:Array.of(
+{name:"Fifine H6 USB",price:3200},
+{name:"ARDOR GAMING Temple",price:3900},
+{name:"HyperX Cloud Core",price:6500},
+{name:"Logitech G435 Lightspeed",price:7200},
+{name:"HyperX Cloud III",price:10500}
 )}
 );
 const presets={
@@ -207,76 +256,110 @@ const state={},custom={};
 function getLinks(n){
 const q=encodeURIComponent(n);
 return{
-ozon:new Array("https://","www.ozon.ru","/search/?text=",q).join(""),
-wb:new Array("https://","www.wildberries.ru","/catalog/0/search.aspx?search=",q).join(""),
-ym:new Array("https://","market.yandex.ru","/search?text=",q).join(""),
-dns:new Array("https://","www.dns-shop.ru","/search/?q=",q).join(""),
-avito:new Array("https://","www.avito.ru","/all?q=",q).join("")
+ozon:Array.of("https://","www.ozon.ru","/search/?text=",q).join(""),
+wb:Array.of("https://","www.wildberries.ru","/catalog/0/search.aspx?search=",q).join(""),
+ym:Array.of("https://","market.yandex.ru","/search?text=",q).join(""),
+dns:Array.of("https://","www.dns-shop.ru","/search/?q=",q).join(""),
+avito:Array.of("https://","www.avito.ru","/all?q=",q).join("")
 };
 }
 function getSelected(c){
 const v=state[c.id];
 if(v==="custom"){
 const info=custom[c.id]||{name:"",price:0};
-return info.name.trim()?{name:info.name.trim(),price:Number(info.price)||0,isCustom:true}:null;
+return info.name.trim()?{name:info.name.trim(),price:Number(info.price)||0}:null;
 }
 return(v!==undefined&&v!=="")?c.items[v]:null;
 }
+function isCompat(cat,opt){
+const cpu=getSelected(catalog.find(x=>x.id==="cpu")),mb=getSelected(catalog.find(x=>x.id==="mb"));
+if(cat.id==="mb"&&cpu&&cpu.socket&&opt.socket!==cpu.socket)return false;
+if(cat.id==="cpu"&&mb&&mb.socket&&opt.socket!==mb.socket)return false;
+if(cat.id==="ram"){
+const req=(mb&&mb.ram)?mb.ram:(cpu&&cpu.ram?cpu.ram:null);
+if(req&&opt.ram!==req)return false;
+}
+return true;
+}
+function fillLinks(box,l,used){
+box.innerHTML="";
+const cls=l?"":"disabled",dim=used?" dimmed":"",av=used?" avito-focus":"";
+const list=Array.of(
+{k:"ozon",t:"Ozon",c:"mp-btn ozon "+cls+dim},
+{k:"wb",t:"WB",c:"mp-btn wb "+cls+dim},
+{k:"ym",t:"Я.Маркет",c:"mp-btn ym "+cls+dim},
+{k:"dns",t:"DNS",c:"mp-btn dns "+cls+dim},
+{k:"avito",t:"Авито",c:"mp-btn avito "+cls+av}
+);
+for(let i=0;i<list.length;i++){
+const a=document.createElement("a");
+a.className=list[i].c;
+a.href=l?l[list[i].k]:"#";
+a.target="_blank";a.rel="noopener";
+a.textContent=list[i].t;
+box.appendChild(a);
+}
+}
 function render(){
-const g=document.getElementById("builderGrid");
-g.innerHTML="";
+const coreG=document.getElementById("coreGrid"),perG=document.getElementById("periphGrid");
+coreG.innerHTML="";perG.innerHTML="";
+const hide=document.getElementById("filterCompat").checked,used=document.getElementById("usedMode").checked;
 for(let i=0;i<catalog.length;i++){
-const c=catalog[i],v=state[c.id]||"",it=getSelected(c),l=it?getLinks(it.name):null,cls=l?"":"disabled";
+const c=catalog[i],v=state[c.id]||"",it=getSelected(c),l=it?getLinks(it.name):null;
 let o='<option value="">— Не выбрано —</option>';
 for(let j=0;j<c.items.length;j++){
-const x=c.items[j],s=(v===String(j))?"selected":"";
-o+='<option value="'+j+'" '+s+'>'+x.name+' — ~'+x.price.toLocaleString("ru-RU")+' ₽</option>';
+const x=c.items[j],ok=isCompat(c,x),s=(v===String(j))?"selected":"";
+if(hide&&!ok&&!s)continue;
+o+='<option value="'+j+'" '+s+'>'+x.name+' — ~'+x.price.toLocaleString("ru-RU")+' ₽'+(ok?'':' [Несовм.]')+'</option>';
 }
 o+='<option value="custom" '+(v==="custom"?"selected":"")+'>✏️ Свой вариант (ввести вручную)</option>';
 let extra="";
 if(v==="custom"){
 const info=custom[c.id]||{name:"",price:""};
-extra='<div class="custom-fields"><input type="text" placeholder="Название модели (например: RTX 3080)" value="'+info.name.replace(/"/g,'&quot;')+'" oninput="setCustom(\''+c.id+'\',\'name\',this.value)"><input type="number" placeholder="Цена ₽" value="'+info.price+'" oninput="setCustom(\''+c.id+'\',\'price\',this.value)"></div>';
+extra='<div class="custom-fields"><input type="text" placeholder="Название модели" value="'+info.name.replace(/"/g,'&quot;')+'" oninput="setCustom(\''+c.id+'\',\'name\',this.value)"><input type="number" placeholder="Цена ₽" value="'+info.price+'" oninput="setCustom(\''+c.id+'\',\'price\',this.value)"></div>';
 }
 const d=document.createElement("div");
 d.className="item-card"+(it?" selected":"");
-d.innerHTML='<div class="icon-box">'+c.icon+'</div><div><label class="item-label">'+c.title+'</label><select onchange="pick(\''+c.id+'\',this.value)">'+o+'</select>'+extra+'</div><div class="links" id="links_'+c.id+'"><a class="mp-btn ozon '+cls+'" href="'+(l?l.ozon:'#')+'" target="_blank">Ozon</a><a class="mp-btn wb '+cls+'" href="'+(l?l.wb:'#')+'" target="_blank">WB</a><a class="mp-btn ym '+cls+'" href="'+(l?l.ym:'#')+'" target="_blank">Я.Маркет</a><a class="mp-btn dns '+cls+'" href="'+(l?l.dns:'#')+'" target="_blank">DNS</a><a class="mp-btn avito '+cls+'" href="'+(l?l.avito:'#')+'" target="_blank">Авито</a></div>';
-g.appendChild(d);
+d.innerHTML='<div class="icon-box">'+c.icon+'</div><div><label class="item-label">'+c.title+'</label><select onchange="pick(\''+c.id+'\',this.value)">'+o+'</select>'+extra+'</div><div class="links" id="links_'+c.id+'"></div>';
+fillLinks(d.querySelector(".links"),l,used);
+if(c.group==="periph")perG.appendChild(d);else coreG.appendChild(d);
 }
-updateStatus();
+updateStatus();saveLocal();
 }
-function pick(id,v){
-state[id]=v;
-if(v==="custom"&&!custom[id])custom[id]={name:"",price:""};
-render();
-}
-function setCustom(id,field,val){
+function pick(id,v){state[id]=v;if(v==="custom"&&!custom[id])custom[id]={name:"",price:""};render()}
+function setCustom(id,f,val){
 if(!custom[id])custom[id]={name:"",price:""};
-custom[id][field]=val;
+custom[id][f]=val;
 const c=catalog.find(x=>x.id===id),it=getSelected(c),box=document.getElementById("links_"+id);
 if(box){
-const l=it?getLinks(it.name):null,cls=l?"":"disabled";
-box.innerHTML='<a class="mp-btn ozon '+cls+'" href="'+(l?l.ozon:'#')+'" target="_blank">Ozon</a><a class="mp-btn wb '+cls+'" href="'+(l?l.wb:'#')+'" target="_blank">WB</a><a class="mp-btn ym '+cls+'" href="'+(l?l.ym:'#')+'" target="_blank">Я.Маркет</a><a class="mp-btn dns '+cls+'" href="'+(l?l.dns:'#')+'" target="_blank">DNS</a><a class="mp-btn avito '+cls+'" href="'+(l?l.avito:'#')+'" target="_blank">Авито</a>';
+fillLinks(box,it?getLinks(it.name):null,document.getElementById("usedMode").checked);
 box.parentElement.className="item-card"+(it?" selected":"");
 }
-updateStatus();
+updateStatus();saveLocal();
 }
-function applyPreset(key){
-const p=presets[key];
-if(!p)return;
-for(const k in p)state[k]=p[k];
-render();
+function togglePeriph(){
+const pg=document.getElementById("periphGrid"),btn=document.getElementById("periphBtn");
+pg.classList.toggle("hidden");
+btn.textContent=pg.classList.contains("hidden")?"🎧 Добавить периферию (монитор, клавиатура, мышь, наушники) ▾":"🎧 Скрыть периферию ▴";
+}
+function applyPreset(k){const p=presets[k];if(!p)return;for(const x in p)state[x]=p[x];render()}
+function buildForBudget(){
+const b=Number(document.getElementById("budgetInput").value);
+if(!b||b<45000){alert("Введите бюджет от 45 000 ₽ для подбора полноценного ПК.");return}
+let k="budget";
+if(b>=240000)k="ultra";else if(b>=175000)k="high";else if(b>=110000)k="mid";
+applyPreset(k);
 }
 function updateStatus(){
 let t=0,cnt=0;const sel={};
 for(let i=0;i<catalog.length;i++){
 const c=catalog[i],it=getSelected(c);
-if(it){sel[c.id]=it;t+=it.price;cnt++}
+if(it){sel[c.id]=it;t+=it.price;if(c.group==="core")cnt++;}
 }
 document.getElementById("totalPrice").textContent=t.toLocaleString("ru-RU");
-document.getElementById("countLabel").textContent="Выбрано "+cnt+" из "+catalog.length;
-document.getElementById("progressFill").style.width=Math.round((cnt/catalog.length)*100)+"%";
-const err=new Array();
+document.getElementById("countLabel").textContent="Выбрано "+cnt+" из 8 (основных)";
+document.getElementById("progressFill").style.width=Math.round((cnt/8)*100)+"%";
+const err=Array.of();
 if(sel.cpu&&sel.mb&&sel.cpu.socket&&sel.mb.socket&&sel.cpu.socket!==sel.mb.socket)err.push("Сокет CPU ("+sel.cpu.socket+") не подходит к плате ("+sel.mb.socket+")");
 if(sel.mb&&sel.ram&&sel.mb.ram&&sel.ram.ram&&sel.mb.ram!==sel.ram.ram)err.push("Плата под "+sel.mb.ram+", а память "+sel.ram.ram);
 if(sel.psu&&sel.psu.power&&(sel.cpu||sel.gpu)){
@@ -285,16 +368,30 @@ if(sel.psu.power<need)err.push("Нужен БП от "+need+" Вт");
 }
 const st=document.getElementById("compatStatus");
 if(err.length>0){st.className="compat-err";st.textContent="⚠ "+err.join(" | ")}
-else if(cnt===0){st.className="compat-ok";st.textContent="✓ Выберите комплектующие или готовый пресет"}
+else if(cnt===0){st.className="compat-ok";st.textContent="✓ Выберите комплектующие или укажите бюджет"}
 else{st.className="compat-ok";st.textContent="✓ Выбранные комплектующие совместимы"}
 }
-function resetBuild(){
-for(const k in state)delete state[k];
-for(const k in custom)delete custom[k];
-render();
+function saveLocal(){try{localStorage.setItem("pc_build_v2",JSON.stringify({state,custom}))}catch(e){}}
+function loadInit(){
+const p=new URLSearchParams(window.location.search);let u=false;
+for(let i=0;i<catalog.length;i++){const id=catalog[i].id;if(p.has(id)){state[id]=p.get(id);u=true;}}
+if(u)return;
+try{const s=JSON.parse(localStorage.getItem("pc_build_v2"));if(s&&s.state){Object.assign(state,s.state);Object.assign(custom,s.custom||{});}}catch(e){}
 }
-function copyBuild(){
-const lines=new Array("Моя сборка ПК:\n");let t=0;
+function shareBuild(){
+const p=new URLSearchParams();let has=false;
+for(const k in state){if(state[k]!==undefined&&state[k]!==""&&state[k]!=="custom"){p.set(k,state[k]);has=true;}}
+if(!has){alert("Выберите хотя бы один компонент из списка, чтобы создать ссылку.");return}
+const url=window.location.origin+window.location.pathname+"?"+p.toString();
+window.history.replaceState(null,"","?"+p.toString());
+navigator.clipboard.writeText(url).then(()=>alert("Ссылка на вашу сборку скопирована! Отправьте её другу."));
+}
+function resetBuild(){
+for(const k in state)delete state[k];for(const k in custom)delete custom[k];
+window.history.replaceState(null,"",window.location.pathname);localStorage.removeItem("pc_build_v2");render();
+}
+function exportTxt(){
+const lines=Array.of("Моя сборка ПК (PC Studio — t.me/paralichez):\n");let t=0;
 for(let i=0;i<catalog.length;i++){
 const c=catalog[i],it=getSelected(c);
 if(it){
@@ -302,11 +399,13 @@ const l=getLinks(it.name);t+=it.price;
 lines.push("• "+c.title+": "+it.name+" (~"+it.price.toLocaleString("ru-RU")+" ₽)\n  Ozon: "+l.ozon+"\n  WB: "+l.wb+"\n  Я.Маркет: "+l.ym+"\n  DNS: "+l.dns+"\n  Авито: "+l.avito);
 }
 }
-if(lines.length===1){alert("Сначала выберите комплектующие.");return}
+if(lines.length===1)return null;
 lines.push("\nИтого: ~"+t.toLocaleString("ru-RU")+" ₽");
-navigator.clipboard.writeText(lines.join("\n")).then(()=>alert("Сборка со ссылками скопирована!"));
+return lines.join("\n");
 }
-render();
+function copyBuild(){const t=exportTxt();if(!t){alert("Сначала выберите комплектующие.");return}navigator.clipboard.writeText(t).then(()=>alert("Сборка со ссылками скопирована!"));}
+function downloadTxt(){const t=exportTxt();if(!t){alert("Сначала выберите комплектующие.");return}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(Array.of(t),{type:"text/plain;charset=utf-8"}));a.download="sborka-pk.txt";a.click();}
+loadInit();render();
 </script>
 </body>
 </html>
