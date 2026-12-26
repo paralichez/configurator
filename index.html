@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PC Studio — Конфигуратор сборки ПК</title>
 <style>
-:root{--bg:#090d16;--surface:rgba(20,28,46,.85);--card:#111827;--card-hover:#162033;--border:rgba(148,163,184,.14);--border-glow:rgba(99,102,241,.45);--text:#f1f5f9;--muted:#94a3b8;--accent:#6366f1;--accent2:#06b6d4;--ok:#10b981;--err:#ef4444}
+:root{--bg:#090d16;--surface:rgba(20,28,46,.88);--card:#111827;--card-hover:#162033;--border:rgba(148,163,184,.15);--border-glow:rgba(99,102,241,.5);--text:#f1f5f9;--muted:#94a3b8;--accent:#6366f1;--accent2:#06b6d4;--ok:#10b981;--err:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:radial-gradient(circle at 15% 0%,rgba(99,102,241,.16),transparent 40%),radial-gradient(circle at 85% 10%,rgba(6,182,212,.12),transparent 38%),var(--bg);color:var(--text);min-height:100vh;padding:26px 16px 60px;line-height:1.5}
 .container{max-width:1080px;margin:0 auto}
@@ -35,14 +35,34 @@ h1{font-size:clamp(26px,4vw,38px);font-weight:800;background:linear-gradient(135
 .price-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block}
 .total-price{font-size:26px;font-weight:800;color:#fff}
 .grid{display:grid;gap:12px}
-.item-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px 18px;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;transition:border-color .2s,background .2s}
+.item-card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px 18px;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;transition:border-color .2s,background .2s}
+.item-card.open{z-index:35;border-color:var(--border-glow)}
 .item-card:hover{background:var(--card-hover);border-color:var(--border-glow)}
 .item-card.selected{border-color:rgba(99,102,241,.4);background:linear-gradient(145deg,rgba(99,102,241,.07),rgba(17,24,39,.95))}
 @media(max-width:860px){.item-card{grid-template-columns:40px 1fr}.links{grid-column:1/-1;padding-top:4px}}
 .icon-box{width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px}
 .item-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px;display:block}
-select,input[type="text"],input[type="number"]{width:100%;padding:10px 13px;border-radius:10px;border:1px solid var(--border);background:#0b1120;color:var(--text);font-size:14px;outline:none}
-select:focus,input:focus{border-color:var(--accent)}
+.dd-wrap{position:relative;width:100%}
+.dd-trigger{width:100%;padding:10px 13px;border-radius:10px;border:1px solid var(--border);background:#0b1120;color:var(--text);font-size:14px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:border-color .2s}
+.dd-trigger:hover,.item-card.open .dd-trigger{border-color:var(--accent)}
+.dd-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-arrow{color:var(--muted);font-size:12px;flex-shrink:0}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:280px;overflow-y:auto;background:#0d1424;border:1px solid var(--border-glow);border-radius:12px;box-shadow:0 20px 45px rgba(0,0,0,.85);z-index:50;padding:5px;display:none}
+.item-card.open .dd-menu{display:block}
+.dd-opt{padding:9px 11px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#e2e8f0;transition:background .15s}
+.dd-opt:hover{background:rgba(99,102,241,.2);color:#fff}
+.dd-opt.active{background:rgba(99,102,241,.32);color:#fff;font-weight:600}
+.dd-price{color:#94a3b8;font-size:12px;white-space:nowrap;font-weight:600}
+.preview-pop{position:fixed;width:255px;background:#0f172a;border:1px solid rgba(99,102,241,.55);border-radius:14px;padding:12px;box-shadow:0 24px 50px rgba(0,0,0,.9);z-index:999;pointer-events:none;display:none}
+.pv-art{width:100%;height:125px;border-radius:10px;background:radial-gradient(circle at 50% 30%,rgba(99,102,241,.24),#070b14);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;margin-bottom:10px}
+.pv-art img{width:100%;height:100%;object-fit:contain;padding:6px}
+.pv-emoji{font-size:44px;filter:drop-shadow(0 6px 14px rgba(99,102,241,.5))}
+.pv-chip{font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.08);color:#e2e8f0;border:1px solid rgba(255,255,255,.15)}
+.pv-title{font-size:13px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:4px}
+.pv-meta{font-size:11px;color:#38bdf8;font-weight:600}
+@media(max-width:768px){.preview-pop{display:none!important}}
+input[type="text"],input[type="number"]{width:100%;padding:10px 13px;border-radius:10px;border:1px solid var(--border);background:#0b1120;color:var(--text);font-size:14px;outline:none}
+input:focus{border-color:var(--accent)}
 .custom-fields{display:grid;grid-template-columns:1fr 135px;gap:8px;margin-top:8px}
 @media(max-width:520px){.custom-fields{grid-template-columns:1fr}}
 .links{display:flex;flex-wrap:wrap;gap:6px}
@@ -68,7 +88,7 @@ select:focus,input:focus{border-color:var(--accent)}
 <div class="hero">
 <span class="badge">PC Configurator Pro</span>
 <h1>Конфигуратор сборки ПК</h1>
-<p class="subtitle">Подбор под бюджет, умная совместимость, периферия и сохранение сборки в ссылке</p>
+<p class="subtitle">Наведите курсор на любую модель в списке, чтобы увидеть её внешний вид и характеристики</p>
 </div>
 <div class="tools-panel">
 <div class="presets-grid">
@@ -108,6 +128,11 @@ select:focus,input:focus{border-color:var(--accent)}
 <button class="act-btn" onclick="copyBuild()">Скопировать список</button>
 </div>
 <footer class="footer" id="footerBox"></footer>
+</div>
+<div class="preview-pop" id="previewPop">
+<div class="pv-art" id="pvArt"></div>
+<div class="pv-title" id="pvTitle"></div>
+<div class="pv-meta" id="pvMeta"></div>
 </div>
 <script>
 const fBox=document.getElementById("footerBox");
@@ -252,7 +277,7 @@ mid:{cpu:"4",mb:"4",gpu:"8",ram:"5",ssd:"4",psu:"3",cooler:"3",case:"3"},
 high:{cpu:"7",mb:"6",gpu:"10",ram:"6",ssd:"6",psu:"7",cooler:"5",case:"5"},
 ultra:{cpu:"8",mb:"7",gpu:"11",ram:"8",ssd:"8",psu:"8",cooler:"8",case:"8"}
 };
-const state={},custom={};
+const state={},custom={};let openCat=null;
 function getLinks(n){
 const q=encodeURIComponent(n);
 return{
@@ -281,6 +306,45 @@ if(req&&opt.ram!==req)return false;
 }
 return true;
 }
+function drawArt(box,cat,it){
+box.innerHTML="";
+if(it.img){const im=document.createElement("img");im.src=it.img;im.alt=it.name;box.appendChild(im);return;}
+const em=document.createElement("div");em.className="pv-emoji";em.textContent=cat.icon;
+const ch=document.createElement("div");ch.className="pv-chip";
+let badge=cat.title;
+if(it.socket)badge="SOCKET "+it.socket;
+else if(it.ram)badge=it.ram;
+else if(it.watt)badge="GPU • "+it.watt+"W";
+else if(it.power)badge="PSU • "+it.power+"W";
+ch.textContent=badge;
+box.appendChild(em);box.appendChild(ch);
+}
+function getMeta(it){
+const p=Array.of("~"+it.price.toLocaleString("ru-RU")+" ₽");
+if(it.socket)p.push("Сокет "+it.socket);
+if(it.ram)p.push(it.ram);
+if(it.tdp)p.push("TDP "+it.tdp+" Вт");
+if(it.watt)p.push("~"+it.watt+" Вт");
+if(it.power)p.push(it.power+" Вт");
+return p.join(" • ");
+}
+function showPreview(e,cat,it){
+const pop=document.getElementById("previewPop");
+document.getElementById("pvTitle").textContent=it.name;
+document.getElementById("pvMeta").textContent=getMeta(it);
+drawArt(document.getElementById("pvArt"),cat,it);
+pop.style.display="block";movePreview(e);
+}
+function movePreview(e){
+const pop=document.getElementById("previewPop");
+if(pop.style.display!=="block")return;
+let x=e.clientX+18,y=e.clientY-30;
+if(x+265>window.innerWidth)x=e.clientX-272;
+if(y+210>window.innerHeight)y=window.innerHeight-220;
+if(y<10)y=10;
+pop.style.left=x+"px";pop.style.top=y+"px";
+}
+function hidePreview(){document.getElementById("previewPop").style.display="none"}
 function fillLinks(box,l,used){
 box.innerHTML="";
 const cls=l?"":"disabled",dim=used?" dimmed":"",av=used?" avito-focus":"";
@@ -293,10 +357,8 @@ const list=Array.of(
 );
 for(let i=0;i<list.length;i++){
 const a=document.createElement("a");
-a.className=list[i].c;
-a.href=l?l[list[i].k]:"#";
-a.target="_blank";a.rel="noopener";
-a.textContent=list[i].t;
+a.className=list[i].c;a.href=l?l[list[i].k]:"#";
+a.target="_blank";a.rel="noopener";a.textContent=list[i].t;
 box.appendChild(a);
 }
 }
@@ -306,26 +368,53 @@ coreG.innerHTML="";perG.innerHTML="";
 const hide=document.getElementById("filterCompat").checked,used=document.getElementById("usedMode").checked;
 for(let i=0;i<catalog.length;i++){
 const c=catalog[i],v=state[c.id]||"",it=getSelected(c),l=it?getLinks(it.name):null;
-let o='<option value="">— Не выбрано —</option>';
+const d=document.createElement("div");
+d.className="item-card"+(it?" selected":"")+(openCat===c.id?" open":"");
+const ic=document.createElement("div");ic.className="icon-box";ic.textContent=c.icon;d.appendChild(ic);
+const mid=document.createElement("div");
+const lbl=document.createElement("label");lbl.className="item-label";lbl.textContent=c.title;mid.appendChild(lbl);
+const wrap=document.createElement("div");wrap.className="dd-wrap";
+const trig=document.createElement("button");trig.type="button";trig.className="dd-trigger";
+const tSpan=document.createElement("span");tSpan.className="dd-text";
+tSpan.textContent=v==="custom"?"✏️ Свой вариант":(it?it.name+" (~"+it.price.toLocaleString("ru-RU")+" ₽)":"— Не выбрано —");
+const arr=document.createElement("span");arr.className="dd-arrow";arr.textContent="▾";
+trig.appendChild(tSpan);trig.appendChild(arr);
+trig.onclick=function(ev){ev.stopPropagation();openCat=(openCat===c.id)?null:c.id;hidePreview();render();};
+const menu=document.createElement("div");menu.className="dd-menu";
+const noneOpt=document.createElement("div");noneOpt.className="dd-opt"+(v===""?" active":"");noneOpt.textContent="— Не выбрано —";
+noneOpt.onclick=function(){openCat=null;hidePreview();pick(c.id,"");};menu.appendChild(noneOpt);
 for(let j=0;j<c.items.length;j++){
-const x=c.items[j],ok=isCompat(c,x),s=(v===String(j))?"selected":"";
+const x=c.items[j],ok=isCompat(c,x),s=(v===String(j));
 if(hide&&!ok&&!s)continue;
-o+='<option value="'+j+'" '+s+'>'+x.name+' — ~'+x.price.toLocaleString("ru-RU")+' ₽'+(ok?'':' [Несовм.]')+'</option>';
+const opt=document.createElement("div");opt.className="dd-opt"+(s?" active":"");
+const nSp=document.createElement("span");nSp.textContent=x.name+(ok?"":" [Несовм.]");
+const pSp=document.createElement("span");pSp.className="dd-price";pSp.textContent="~"+x.price.toLocaleString("ru-RU")+" ₽";
+opt.appendChild(nSp);opt.appendChild(pSp);
+opt.onmouseenter=function(ev){showPreview(ev,c,x);};
+opt.onmousemove=movePreview;opt.onmouseleave=hidePreview;
+opt.onclick=function(){openCat=null;hidePreview();pick(c.id,String(j));};
+menu.appendChild(opt);
 }
-o+='<option value="custom" '+(v==="custom"?"selected":"")+'>✏️ Свой вариант (ввести вручную)</option>';
-let extra="";
+const custOpt=document.createElement("div");custOpt.className="dd-opt"+(v==="custom"?" active":"");custOpt.textContent="✏️ Свой вариант (ввести вручную)";
+custOpt.onclick=function(){openCat=null;hidePreview();pick(c.id,"custom");};menu.appendChild(custOpt);
+wrap.appendChild(trig);wrap.appendChild(menu);mid.appendChild(wrap);
 if(v==="custom"){
 const info=custom[c.id]||{name:"",price:""};
-extra='<div class="custom-fields"><input type="text" placeholder="Название модели" value="'+info.name.replace(/"/g,'&quot;')+'" oninput="setCustom(\''+c.id+'\',\'name\',this.value)"><input type="number" placeholder="Цена ₽" value="'+info.price+'" oninput="setCustom(\''+c.id+'\',\'price\',this.value)"></div>';
+const cf=document.createElement("div");cf.className="custom-fields";
+const inN=document.createElement("input");inN.type="text";inN.placeholder="Название модели";inN.value=info.name;
+inN.oninput=function(){setCustom(c.id,"name",this.value);};
+const inP=document.createElement("input");inP.type="number";inP.placeholder="Цена ₽";inP.value=info.price;
+inP.oninput=function(){setCustom(c.id,"price",this.value);};
+cf.appendChild(inN);cf.appendChild(inP);mid.appendChild(cf);
 }
-const d=document.createElement("div");
-d.className="item-card"+(it?" selected":"");
-d.innerHTML='<div class="icon-box">'+c.icon+'</div><div><label class="item-label">'+c.title+'</label><select onchange="pick(\''+c.id+'\',this.value)">'+o+'</select>'+extra+'</div><div class="links" id="links_'+c.id+'"></div>';
-fillLinks(d.querySelector(".links"),l,used);
+d.appendChild(mid);
+const lBox=document.createElement("div");lBox.className="links";lBox.id="links_"+c.id;
+fillLinks(lBox,l,used);d.appendChild(lBox);
 if(c.group==="periph")perG.appendChild(d);else coreG.appendChild(d);
 }
 updateStatus();saveLocal();
 }
+document.addEventListener("click",function(){if(openCat){openCat=null;hidePreview();render();}});
 function pick(id,v){state[id]=v;if(v==="custom"&&!custom[id])custom[id]={name:"",price:""};render()}
 function setCustom(id,f,val){
 if(!custom[id])custom[id]={name:"",price:""};
@@ -371,12 +460,12 @@ if(err.length>0){st.className="compat-err";st.textContent="⚠ "+err.join(" | ")
 else if(cnt===0){st.className="compat-ok";st.textContent="✓ Выберите комплектующие или укажите бюджет"}
 else{st.className="compat-ok";st.textContent="✓ Выбранные комплектующие совместимы"}
 }
-function saveLocal(){try{localStorage.setItem("pc_build_v2",JSON.stringify({state,custom}))}catch(e){}}
+function saveLocal(){try{localStorage.setItem("pc_build_v4",JSON.stringify({state,custom}))}catch(e){}}
 function loadInit(){
 const p=new URLSearchParams(window.location.search);let u=false;
 for(let i=0;i<catalog.length;i++){const id=catalog[i].id;if(p.has(id)){state[id]=p.get(id);u=true;}}
 if(u)return;
-try{const s=JSON.parse(localStorage.getItem("pc_build_v2"));if(s&&s.state){Object.assign(state,s.state);Object.assign(custom,s.custom||{});}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("pc_build_v4"));if(s&&s.state){Object.assign(state,s.state);Object.assign(custom,s.custom||{});}}catch(e){}
 }
 function shareBuild(){
 const p=new URLSearchParams();let has=false;
@@ -388,7 +477,7 @@ navigator.clipboard.writeText(url).then(()=>alert("Ссылка на вашу с
 }
 function resetBuild(){
 for(const k in state)delete state[k];for(const k in custom)delete custom[k];
-window.history.replaceState(null,"",window.location.pathname);localStorage.removeItem("pc_build_v2");render();
+window.history.replaceState(null,"",window.location.pathname);localStorage.removeItem("pc_build_v4");render();
 }
 function exportTxt(){
 const lines=Array.of("Моя сборка ПК (PC Studio — t.me/paralichez):\n");let t=0;
