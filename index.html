@@ -8,7 +8,7 @@
 :root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#3b82f6;--border:#334155;--danger:#ef4444;--success:#22c55e}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
 body{background:var(--bg);color:var(--text);margin:0;padding:20px}
-.container{max-width:980px;margin:0 auto}
+.container{max-width:1020px;margin:0 auto}
 h1{text-align:center;margin-bottom:6px;font-size:28px}
 .subtitle{text-align:center;color:var(--muted);margin-bottom:24px;font-size:14px}
 .status-bar{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
@@ -17,12 +17,12 @@ h1{text-align:center;margin-bottom:6px;font-size:28px}
 .total-price{font-size:22px;font-weight:700}
 .grid{display:grid;gap:14px}
 .item-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-@media(max-width:720px){.item-card{grid-template-columns:1fr}}
+@media(max-width:780px){.item-card{grid-template-columns:1fr}}
 .item-label{font-size:12px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block}
 select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px}
 .links{display:flex;flex-wrap:wrap;gap:6px}
-.mp-btn{text-decoration:none;font-size:12px;font-weight:600;padding:8px 11px;border-radius:6px;color:#fff}
-.ozon{background:#005bff}.wb{background:#cb11ab}.ym{background:#fc3f1d}.dns{background:#fc8507}
+.mp-btn{text-decoration:none;font-size:12px;font-weight:600;padding:8px 10px;border-radius:6px;color:#fff}
+.ozon{background:#005bff}.wb{background:#cb11ab}.ym{background:#fc3f1d}.dns{background:#fc8507}.avito{background:#00aaff}
 .disabled{pointer-events:none;opacity:.25}
 .actions{margin-top:24px;display:flex;gap:12px;justify-content:flex-end}
 button{background:var(--accent);color:#fff;border:none;padding:12px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
@@ -32,7 +32,7 @@ button.secondary{background:var(--border)}
 <body>
 <div class="container">
 <h1>Конфигуратор сборки ПК</h1>
-<p class="subtitle">Расширенный каталог — ссылки на поиск товаров обновляются автоматически</p>
+<p class="subtitle">Расширенный каталог — ссылки на маркетплейсы и Авито обновляются автоматически</p>
 <div class="status-bar">
 <div id="compatStatus" class="compat-ok">✓ Выберите комплектующие для проверки совместимости</div>
 <div class="total-price">Итого: <span id="totalPrice">0</span> ₽</div>
@@ -152,7 +152,8 @@ return{
 ozon:["https://","www.ozon.ru","/search/?text=",q].join(""),
 wb:["https://","www.wildberries.ru","/catalog/0/search.aspx?search=",q].join(""),
 ym:["https://","market.yandex.ru","/search?text=",q].join(""),
-dns:["https://","www.dns-shop.ru","/search/?q=",q].join("")
+dns:["https://","www.dns-shop.ru","/search/?q=",q].join(""),
+avito:["https://","www.avito.ru","/all?q=",q].join("")
 };
 }
 function render(){
@@ -167,7 +168,7 @@ o+='<option value="'+j+'" '+s+'>'+x.name+' — ~'+x.price.toLocaleString("ru-RU"
 }
 const d=document.createElement("div");
 d.className="item-card";
-d.innerHTML='<div><label class="item-label">'+c.title+'</label><select onchange="pick(\''+c.id+'\',this.value)">'+o+'</select></div><div class="links"><a class="mp-btn ozon '+cls+'" href="'+(l?l.ozon:'#')+'" target="_blank">Ozon</a><a class="mp-btn wb '+cls+'" href="'+(l?l.wb:'#')+'" target="_blank">WB</a><a class="mp-btn ym '+cls+'" href="'+(l?l.ym:'#')+'" target="_blank">Я.Маркет</a><a class="mp-btn dns '+cls+'" href="'+(l?l.dns:'#')+'" target="_blank">DNS</a></div>';
+d.innerHTML='<div><label class="item-label">'+c.title+'</label><select onchange="pick(\''+c.id+'\',this.value)">'+o+'</select></div><div class="links"><a class="mp-btn ozon '+cls+'" href="'+(l?l.ozon:'#')+'" target="_blank">Ozon</a><a class="mp-btn wb '+cls+'" href="'+(l?l.wb:'#')+'" target="_blank">WB</a><a class="mp-btn ym '+cls+'" href="'+(l?l.ym:'#')+'" target="_blank">Я.Маркет</a><a class="mp-btn dns '+cls+'" href="'+(l?l.dns:'#')+'" target="_blank">DNS</a><a class="mp-btn avito '+cls+'" href="'+(l?l.avito:'#')+'" target="_blank">Авито</a></div>';
 g.appendChild(d);
 }
 updateStatus();
@@ -199,7 +200,7 @@ for(let i=0;i<catalog.length;i++){
 const c=catalog[i],idx=state[c.id];
 if(idx!==undefined&&idx!==""){
 const it=c.items[idx],l=getLinks(it.name);t+=it.price;
-lines.push("• "+c.title+": "+it.name+" (~"+it.price.toLocaleString("ru-RU")+" ₽)\n  Ozon: "+l.ozon+"\n  WB: "+l.wb+"\n  Я.Маркет: "+l.ym+"\n  DNS: "+l.dns);
+lines.push("• "+c.title+": "+it.name+" (~"+it.price.toLocaleString("ru-RU")+" ₽)\n  Ozon: "+l.ozon+"\n  WB: "+l.wb+"\n  Я.Маркет: "+l.ym+"\n  DNS: "+l.dns+"\n  Авито: "+l.avito);
 }
 }
 if(lines.length===1){alert("Сначала выберите комплектующие.");return}
