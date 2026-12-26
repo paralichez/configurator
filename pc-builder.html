@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Конфигуратор ПК</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#3b82f6;--border:#334155;--danger:#ef4444;--success:#22c55e}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--text);margin:0;padding:20px}
+.container{max-width:980px;margin:0 auto}
+h1{text-align:center;margin-bottom:6px;font-size:28px}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:24px;font-size:14px}
+.status-bar{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.compat-ok{color:var(--success);font-weight:600}
+.compat-err{color:var(--danger);font-weight:600}
+.total-price{font-size:22px;font-weight:700}
+.grid{display:grid;gap:14px}
+.item-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+@media(max-width:720px){.item-card{grid-template-columns:1fr}}
+.item-label{font-size:12px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block}
+select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.mp-btn{text-decoration:none;font-size:12px;font-weight:600;padding:8px 11px;border-radius:6px;color:#fff}
+.ozon{background:#005bff}.wb{background:#cb11ab}.ym{background:#fc3f1d}.dns{background:#fc8507}
+.disabled{pointer-events:none;opacity:.25}
+.actions{margin-top:24px;display:flex;gap:12px;justify-content:flex-end}
+button{background:var(--accent);color:#fff;border:none;padding:12px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+button.secondary{background:var(--border)}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Конфигуратор сборки ПК</h1>
+<p class="subtitle">Расширенный каталог — ссылки на поиск товаров обновляются автоматически</p>
+<div class="status-bar">
+<div id="compatStatus" class="compat-ok">✓ Выберите комплектующие для проверки совместимости</div>
+<div class="total-price">Итого: <span id="totalPrice">0</span> ₽</div>
+</div>
+<div class="grid" id="builderGrid"></div>
+<div class="actions">
+<button class="secondary" onclick="resetBuild()">Сбросить сборку</button>
+<button onclick="copyBuild()">Скопировать список со ссылками</button>
+</div>
+</div>
+<script>
+const catalog=[
+{id:"cpu",title:"Процессор (CPU)",items:[
+{name:"AMD Ryzen 5 3600",price:7500,socket:"AM4",ram:"DDR4",tdp:65},
+{name:"AMD Ryzen 5 5500",price:8500,socket:"AM4",ram:"DDR4",tdp:65},
+{name:"AMD Ryzen 5 5600",price:11500,socket:"AM4",ram:"DDR4",tdp:65},
+{name:"AMD Ryzen 7 5700X3D",price:22500,socket:"AM4",ram:"DDR4",tdp:105},
+{name:"AMD Ryzen 5 7500F",price:16500,socket:"AM5",ram:"DDR5",tdp:65},
+{name:"AMD Ryzen 5 9600X",price:26000,socket:"AM5",ram:"DDR5",tdp:65},
+{name:"AMD Ryzen 7 7700",price:27500,socket:"AM5",ram:"DDR5",tdp:65},
+{name:"AMD Ryzen 7 7800X3D",price:42000,socket:"AM5",ram:"DDR5",tdp:120},
+{name:"AMD Ryzen 7 9800X3D",price:54000,socket:"AM5",ram:"DDR5",tdp:120},
+{name:"Intel Core i3-12100F",price:8200,socket:"LGA1700",ram:"DDR4",tdp:58},
+{name:"Intel Core i5-12400F",price:12500,socket:"LGA1700",ram:"DDR4",tdp:65},
+{name:"Intel Core i5-13400F",price:16500,socket:"LGA1700",ram:"DDR5",tdp:65},
+{name:"Intel Core i5-14600KF",price:27500,socket:"LGA1700",ram:"DDR5",tdp:181},
+{name:"Intel Core i7-14700KF",price:39500,socket:"LGA1700",ram:"DDR5",tdp:253}
+]},
+{id:"mb",title:"Материнская плата",items:[
+{name:"ASRock B450M-HDV R4.0",price:6500,socket:"AM4",ram:"DDR4"},
+{name:"MSI B550M PRO-VDH WIFI",price:11000,socket:"AM4",ram:"DDR4"},
+{name:"ASUS TUF GAMING B550-PLUS",price:14500,socket:"AM4",ram:"DDR4"},
+{name:"ASRock B650M-HDV/M.2",price:12500,socket:"AM5",ram:"DDR5"},
+{name:"MSI PRO B650M-P",price:13500,socket:"AM5",ram:"DDR5"},
+{name:"ASUS TUF GAMING B650-PLUS WIFI",price:21500,socket:"AM5",ram:"DDR5"},
+{name:"MSI MAG B650 TOMAHAWK WIFI",price:23500,socket:"AM5",ram:"DDR5"},
+{name:"Gigabyte X870 EAGLE WIFI7",price:28000,socket:"AM5",ram:"DDR5"},
+{name:"MSI PRO H610M-E DDR4",price:7200,socket:"LGA1700",ram:"DDR4"},
+{name:"MSI PRO B760M-P DDR4",price:10500,socket:"LGA1700",ram:"DDR4"},
+{name:"ASUS PRIME B760M-A WIFI DDR5",price:14800,socket:"LGA1700",ram:"DDR5"},
+{name:"MSI MAG B760 TOMAHAWK WIFI",price:19500,socket:"LGA1700",ram:"DDR5"}
+]},
+{id:"gpu",title:"Видеокарта (GPU)",items:[
+{name:"AMD Radeon RX 6600 8GB",price:23500,watt:132},
+{name:"NVIDIA GeForce RTX 3060 12GB",price:29500,watt:170},
+{name:"AMD Radeon RX 7600 8GB",price:29000,watt:165},
+{name:"NVIDIA GeForce RTX 4060 8GB",price:33500,watt:115},
+{name:"NVIDIA GeForce RTX 4060 Ti 8GB",price:43500,watt:160},
+{name:"AMD Radeon RX 7700 XT 12GB",price:46500,watt:245},
+{name:"AMD Radeon RX 7800 XT 16GB",price:55000,watt:263},
+{name:"NVIDIA GeForce RTX 5070 12GB",price:69000,watt:250},
+{name:"NVIDIA GeForce RTX 4070 SUPER 12GB",price:68000,watt:220},
+{name:"AMD Radeon RX 9070 XT 16GB",price:78000,watt:304},
+{name:"NVIDIA GeForce RTX 5070 Ti 16GB",price:95000,watt:300},
+{name:"NVIDIA GeForce RTX 5080 16GB",price:135000,watt:360}
+]},
+{id:"ram",title:"Оперативная память (RAM)",items:[
+{name:"ADATA XPG Gammix D35 16GB (2x8) DDR4 3200MHz",price:4200,ram:"DDR4"},
+{name:"Kingston FURY Beast Black 16GB (2x8) DDR4 3200MHz",price:4600,ram:"DDR4"},
+{name:"ADATA XPG Gammix D35 32GB (2x16) DDR4 3200MHz",price:7200,ram:"DDR4"},
+{name:"Kingston FURY Beast Black 32GB (2x16) DDR4 3200MHz",price:7800,ram:"DDR4"},
+{name:"ADATA XPG Lancer Blade 16GB (2x8) DDR5 5600MHz",price:7500,ram:"DDR5"},
+{name:"ADATA XPG Lancer Blade 32GB (2x16) DDR5 6000MHz",price:12500,ram:"DDR5"},
+{name:"Kingston FURY Beast Black 32GB (2x16) DDR5 6000MHz",price:13500,ram:"DDR5"},
+{name:"G.Skill Trident Z5 Neo RGB 32GB (2x16) DDR5 6000MHz",price:15500,ram:"DDR5"},
+{name:"Kingston FURY Beast Black 64GB (2x32) DDR5 6000MHz",price:24500,ram:"DDR5"}
+]},
+{id:"ssd",title:"Накопитель SSD M.2 NVMe",items:[
+{name:"ADATA Legend 710 512GB M.2 NVMe",price:3900},
+{name:"Kingston NV2 1TB M.2 NVMe",price:6500},
+{name:"Kingston NV3 1TB M.2 NVMe",price:7200},
+{name:"ADATA LEGEND 860 1TB M.2 NVMe",price:7500},
+{name:"ADATA LEGEND 960 MAX 1TB M.2 NVMe",price:9500},
+{name:"Samsung 980 PRO 1TB M.2 NVMe",price:11500},
+{name:"Samsung 990 PRO 1TB M.2 NVMe",price:12800},
+{name:"Kingston KC3000 2TB M.2 NVMe",price:16500},
+{name:"Samsung 990 PRO 2TB M.2 NVMe",price:21500}
+]},
+{id:"psu",title:"Блок питания (PSU)",items:[
+{name:"DeepCool PF550 550W 80+",price:4300,power:550},
+{name:"MONTECH BETA 650 650W 80+ Bronze",price:5400,power:650},
+{name:"DeepCool PK650D 650W 80+ Bronze",price:6200,power:650},
+{name:"MONTECH GAMMA II 750W 80+ Gold",price:8500,power:750},
+{name:"DeepCool PL750D 750W ATX 3.0 80+ Bronze",price:7900,power:750},
+{name:"DeepCool PN750M 750W ATX 3.1 80+ Gold",price:10500,power:750},
+{name:"MONTECH TITAN GOLD 850W ATX 3.0 80+ Gold",price:12900,power:850},
+{name:"DeepCool PN850M 850W ATX 3.1 80+ Gold",price:12200,power:850},
+{name:"MSI MPG A1000G PCIE5 1000W 80+ Gold",price:17500,power:1000}
+]},
+{id:"cooler",title:"Охлаждение процессора",items:[
+{name:"ID-COOLING SE-903-XT",price:1500},
+{name:"ID-COOLING SE-224-XTS",price:2300},
+{name:"DeepCool AG400",price:2500},
+{name:"DeepCool AK400",price:3200},
+{name:"Thermalright Phantom Spirit 120 SE",price:4900},
+{name:"DeepCool AK620",price:6200},
+{name:"ID-COOLING FX240 INF (СЖО 240мм)",price:6800},
+{name:"Arctic Liquid Freezer III 240 (СЖО 240мм)",price:10500},
+{name:"Arctic Liquid Freezer III 360 (СЖО 360мм)",price:12500}
+]},
+{id:"case",title:"Корпус",items:[
+{name:"Zalman T6",price:3200},
+{name:"ARDOR GAMING Rare Minicase MS3",price:3800},
+{name:"ARDOR GAMING Rare M6",price:4800},
+{name:"DeepCool CC560 V2",price:5800},
+{name:"DeepCool CH560",price:7800},
+{name:"MONTECH AIR 903 MAX",price:7900},
+{name:"Cougar Duoface Pro RGB",price:8200},
+{name:"Lian Li Lancool 216",price:11200},
+{name:"NZXT H6 Flow",price:13500}
+]}
+];
+const state={};
+function getLinks(n){
+const q=encodeURIComponent(n);
+return{
+ozon:["https://","www.ozon.ru","/search/?text=",q].join(""),
+wb:["https://","www.wildberries.ru","/catalog/0/search.aspx?search=",q].join(""),
+ym:["https://","market.yandex.ru","/search?text=",q].join(""),
+dns:["https://","www.dns-shop.ru","/search/?q=",q].join("")
+};
+}
+function render(){
+const g=document.getElementById("builderGrid");
+g.innerHTML="";
+for(let i=0;i<catalog.length;i++){
+const c=catalog[i],idx=state[c.id],it=(idx!==undefined&&idx!=="")?c.items[idx]:null,l=it?getLinks(it.name):null,cls=l?"":"disabled";
+let o='<option value="">— Не выбрано —</option>';
+for(let j=0;j<c.items.length;j++){
+const x=c.items[j],s=(idx===String(j))?"selected":"";
+o+='<option value="'+j+'" '+s+'>'+x.name+' — ~'+x.price.toLocaleString("ru-RU")+' ₽</option>';
+}
+const d=document.createElement("div");
+d.className="item-card";
+d.innerHTML='<div><label class="item-label">'+c.title+'</label><select onchange="pick(\''+c.id+'\',this.value)">'+o+'</select></div><div class="links"><a class="mp-btn ozon '+cls+'" href="'+(l?l.ozon:'#')+'" target="_blank">Ozon</a><a class="mp-btn wb '+cls+'" href="'+(l?l.wb:'#')+'" target="_blank">WB</a><a class="mp-btn ym '+cls+'" href="'+(l?l.ym:'#')+'" target="_blank">Я.Маркет</a><a class="mp-btn dns '+cls+'" href="'+(l?l.dns:'#')+'" target="_blank">DNS</a></div>';
+g.appendChild(d);
+}
+updateStatus();
+}
+function pick(id,v){state[id]=v;render()}
+function updateStatus(){
+let t=0;const sel={};
+for(let i=0;i<catalog.length;i++){
+const c=catalog[i],idx=state[c.id];
+if(idx!==undefined&&idx!==""){sel[c.id]=c.items[idx];t+=c.items[idx].price}
+}
+document.getElementById("totalPrice").textContent=t.toLocaleString("ru-RU");
+const err=[];
+if(sel.cpu&&sel.mb&&sel.cpu.socket!==sel.mb.socket)err.push("Сокет CPU ("+sel.cpu.socket+") не подходит к плате ("+sel.mb.socket+")");
+if(sel.mb&&sel.ram&&sel.mb.ram!==sel.ram.ram)err.push("Плата под "+sel.mb.ram+", а память "+sel.ram.ram);
+if(sel.psu&&(sel.cpu||sel.gpu)){
+const need=(sel.cpu?sel.cpu.tdp:0)+(sel.gpu?sel.gpu.watt:0)+150;
+if(sel.psu.power<need)err.push("Нужен БП от "+need+" Вт");
+}
+const st=document.getElementById("compatStatus");
+if(err.length>0){st.className="compat-err";st.textContent="⚠ "+err.join(" | ")}
+else if(Object.keys(sel).length===0){st.className="compat-ok";st.textContent="✓ Выберите комплектующие для проверки совместимости"}
+else{st.className="compat-ok";st.textContent="✓ Выбранные комплектующие совместимы"}
+}
+function resetBuild(){for(const k in state)delete state[k];render()}
+function copyBuild(){
+const lines=["Моя сборка ПК:\n"];let t=0;
+for(let i=0;i<catalog.length;i++){
+const c=catalog[i],idx=state[c.id];
+if(idx!==undefined&&idx!==""){
+const it=c.items[idx],l=getLinks(it.name);t+=it.price;
+lines.push("• "+c.title+": "+it.name+" (~"+it.price.toLocaleString("ru-RU")+" ₽)\n  Ozon: "+l.ozon+"\n  WB: "+l.wb+"\n  Я.Маркет: "+l.ym+"\n  DNS: "+l.dns);
+}
+}
+if(lines.length===1){alert("Сначала выберите комплектующие.");return}
+lines.push("\nИтого: ~"+t.toLocaleString("ru-RU")+" ₽");
+navigator.clipboard.writeText(lines.join("\n")).then(()=>alert("Сборка со ссылками скопирована!"));
+}
+render();
+</script>
+</body>
+</html>
